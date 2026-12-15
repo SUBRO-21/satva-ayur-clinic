@@ -4,20 +4,3 @@ dist/
 .env
 .DS_Store
 .claude/settings.local.json
-.wrangler/
-
-# Source documents and reference material (not part of the website)
-*.zip
-*.docx
-/blog_images/
-/design options/
-/images for theapies/
-/alankara
-/LOGO.jpg
-/bg.jpg
-/herobg.jpg
-/newherobg.png
-/doctor_image.jpeg
-/info .txt
-/questions tomorrow.txt
-/rankability.txt
