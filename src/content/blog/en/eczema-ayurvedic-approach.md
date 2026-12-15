@@ -11,7 +11,7 @@ coverAlt: 'Eczema and the Ayurvedic approach to skin health'
 
 Eczema is a common skin condition characterized by dryness, itching, redness and inflammation. It can affect people of all ages and may cause recurring flare-ups that impact everyday comfort and quality of life.
 
-At Satva Ayur Health Center, we believe in a holistic approach to skin wellness. Understanding the underlying factors, identifying individual triggers and following appropriate personalized care are important steps towards managing chronic skin conditions.
+At Satva Ayur Health Centre, we believe in a holistic approach to skin wellness. Understanding the underlying factors, identifying individual triggers and following appropriate personalized care are important steps towards managing chronic skin conditions.
 
 ## What Is Eczema?
 
@@ -76,7 +76,7 @@ These Ayurvedic concepts provide a traditional framework for understanding skin 
 
 ![Traditional Ayurvedic herbs and natural ingredients for skin wellness](/images/blog/eczema-ayurvedic-herbs.jpg)
 
-Ayurveda emphasizes individualized care, considering the person's constitution, symptoms, lifestyle and overall health. At Satva Ayur Health Center, an Ayurvedic approach may include:
+Ayurveda emphasizes individualized care, considering the person's constitution, symptoms, lifestyle and overall health. At Satva Ayur Health Centre, an Ayurvedic approach may include:
 
 ### 1. Personalized Consultation
 
@@ -112,9 +112,9 @@ Skin conditions do not affect only physical health. Persistent itching, visible 
 
 A holistic approach that includes emotional support, stress management, adequate rest and appropriate skin care can help improve overall quality of life.
 
-## Why Choose Satva Ayur Health Center?
+## Why Choose Satva Ayur Health Centre?
 
-At Satva Ayur Health Center, we focus on personalized Ayurvedic healthcare and holistic wellness. Our approach includes:
+At Satva Ayur Health Centre, we focus on personalized Ayurvedic healthcare and holistic wellness. Our approach includes:
 
 - Individualized Ayurvedic consultations
 - Guidance for chronic skin concerns
@@ -134,6 +134,6 @@ Take the first step towards healthier skin with informed and personalized care.
 
 Experiencing recurring itching, dryness or skin irritation?
 
-Visit Satva Ayur Health Center, JP Nagar, Bangalore, for personalized Ayurvedic consultation and guidance.
+Visit Satva Ayur Health Centre, JP Nagar, Bangalore, for personalized Ayurvedic consultation and guidance.
 
-*Satva Ayur Health Center – Nurturing Health Naturally.*
+*Satva Ayur Health Centre – Nurturing Health Naturally.*

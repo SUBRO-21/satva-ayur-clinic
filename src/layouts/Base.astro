@@ -15,6 +15,9 @@ interface Props {
   /** Languages this page exists in. Defaults to all. */
   available?: Lang[];
   type?: 'website' | 'article';
+  /** Dates for article pages. */
+  published?: Date;
+  modified?: Date;
   jsonLd?: object[];
   isHome?: boolean;
   noindex?: boolean;
@@ -34,6 +37,8 @@ const {
   path,
   available = langs,
   type = 'website',
+  published,
+  modified,
   jsonLd = [],
   isHome = false,
   noindex = false,
@@ -46,7 +51,9 @@ const {
 const site = Astro.site!;
 const canonical = new URL(localePath(lang, path), site).href;
 // Inner pages use the short name so the keyword-led title fits Google's ~60-character display.
-const fullTitle = isHome ? `${clinic.name} | ${title}` : `${title} | ${clinic.shortName}`;
+// Long article titles go without it rather than being cut off.
+const withName = `${title} | ${clinic.shortName}`;
+const fullTitle = isHome ? `${clinic.name} | ${title}` : type === 'article' && withName.length > 60 ? title : withName;
 const ogImage = new URL(ogImagePath ?? '/og-default.png', site).href;
 
 // Extra font families per language (e.g. Noto Sans Kannada) if more languages are added.
@@ -62,8 +69,6 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;6
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -76,6 +81,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;6
     )}
 
     <meta property="og:type" content={type} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     <meta property="og:site_name" content={clinic.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

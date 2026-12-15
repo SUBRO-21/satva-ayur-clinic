@@ -1,8 +1,30 @@
 // schema.org structured data. Google reads this to show the clinic's
 // address, hours and phone in search results and Maps.
 import { clinic } from '../config';
-import { facilities } from '../data/facilities';
+import { facilities, type Facility } from '../data/facilities';
 import { t } from '../i18n/ui';
+
+/** Short clinic reference for pages that don't carry the full clinicSchema. */
+function clinicRef(site: URL) {
+  return {
+    '@type': 'MedicalClinic',
+    '@id': new URL('/#clinic', site).href,
+    name: clinic.name,
+    url: site.href,
+    logo: new URL('/images/logo.jpg', site).href,
+  };
+}
+
+/** Short doctor reference: the same person as physicianSchema. */
+function doctorRef(site: URL) {
+  return {
+    '@type': 'Person',
+    '@id': new URL('/#doctor', site).href,
+    name: clinic.doctor.name,
+    jobTitle: 'Ayurvedic physician',
+    url: new URL('/about/', site).href,
+  };
+}
 
 export function clinicSchema(site: URL) {
   return {
@@ -26,7 +48,7 @@ export function clinicSchema(site: URL) {
       postalCode: clinic.address.postalCode,
       addressCountry: clinic.address.country,
     },
-    geo: { '@type': 'GeoCoordinates', latitude: clinic.geo.lat, longitude: clinic.geo.lng },
+    ...(clinic.geo && { geo: { '@type': 'GeoCoordinates', latitude: clinic.geo.lat, longitude: clinic.geo.lng } }),
     openingHoursSpecification: clinic.openingHours.map((h) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: h.days,
@@ -46,7 +68,7 @@ export function clinicSchema(site: URL) {
       description: f.tagline,
       url: new URL(`/facilities/${f.slug}/`, site).href,
     })),
-    employee: { '@id': new URL('/#doctor', site).href },
+    employee: doctorRef(site),
     potentialAction: {
       '@type': 'ReserveAction',
       target: {
@@ -76,18 +98,15 @@ export function websiteSchema(site: URL) {
 export function physicianSchema(site: URL) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Physician',
-    '@id': new URL('/#doctor', site).href,
-    name: clinic.doctor.name,
+    // schema.org's Physician is a kind of business; the doctor is a Person who works for the clinic.
+    ...doctorRef(site),
+    honorificSuffix: clinic.doctor.qualification,
     description: `${clinic.doctor.qualification} Ayurvedic physician with over ${clinic.doctor.experienceYears} years of clinical experience, with a special interest in skin disorders, diabetes and thyroid-related conditions.`,
     image: new URL(clinic.doctor.photo, site).href,
-    url: new URL('/about/', site).href,
     hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: clinic.doctor.qualification },
     identifier: clinic.doctor.registration,
     knowsAbout: ['Ayurveda', 'Skin disorders', 'Diabetes', 'Thyroid disorders', 'Panchakarma'],
-    worksFor: { '@id': new URL('/#clinic', site).href },
-    address: { '@type': 'PostalAddress', addressLocality: clinic.address.city, addressRegion: clinic.address.region, addressCountry: clinic.address.country },
-    telephone: clinic.mobileHref,
+    worksFor: clinicRef(site),
   };
 }
 
@@ -110,10 +129,35 @@ export function articleSchema(opts: {
     inLanguage: opts.lang,
     datePublished: opts.pubDate.toISOString(),
     dateModified: (opts.updatedDate ?? opts.pubDate).toISOString(),
-    author: { '@type': 'Person', name: opts.author },
-    publisher: { '@id': new URL('/#clinic', opts.site).href },
+    author: opts.author === clinic.doctor.name ? doctorRef(opts.site) : { '@type': 'Person', name: opts.author },
+    publisher: clinicRef(opts.site),
     mainEntityOfPage: opts.url,
     ...(opts.image && { image: new URL(opts.image, opts.site).href }),
+  };
+}
+
+/** One facility page: the group of therapies, offered by the clinic. */
+export function serviceSchema(site: URL, facility: Facility) {
+  const url = new URL(`/facilities/${facility.slug}/`, site).href;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: `${facility.title} – ${facility.subtitle}`,
+    serviceType: facility.subtitle,
+    description: facility.intro,
+    url,
+    image: new URL(facility.image, site).href,
+    provider: clinicRef(site),
+    areaServed: { '@type': 'City', name: clinic.address.city },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: facility.title,
+      itemListElement: facility.therapies.map((th) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: th.name, ...(th.text && { description: th.text }) },
+      })),
+    },
   };
 }
 

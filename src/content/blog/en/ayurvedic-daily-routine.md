@@ -1,4 +1,3 @@
-
 ---
 title: 'A Simple Ayurvedic Daily Routine for Everyday Wellbeing'
 description: 'Explore daily routines inspired by Ayurveda, including regular meals, sleep habits and mindful self-care.'
@@ -35,4 +34,3 @@ Ayurvedic practices are not one-size-fits-all. If you are considering specific t
 A daily routine does not need to be complicated. Consistent sleep, balanced meals, appropriate movement and time to relax are practical starting points for everyday wellbeing.
 
 *This article is for general educational purposes and does not replace individual medical advice.*
-    

@@ -1,6 +1,11 @@
 {
-  // Deploy the static site in dist/ as it is, without Cloudflare's automatic framework setup.
+  // Cloudflare Workers Builds serves the static site from dist/.
+  "$schema": "https://json.schemastore.org/wrangler.json",
   "name": "satva-ayur-clinic",
-  "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./dist" }
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Show the site's own 404 page (with a 404 status) for unknown addresses.
+    "not_found_handling": "404-page"
+  }
 }

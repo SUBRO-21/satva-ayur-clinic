@@ -167,6 +167,7 @@ const en = {
     programmes: 'programmes',
     notes: 'Good to know',
     ask: 'Ask about these therapies',
+    readMore: 'From our blog:',
     all: 'All facilities',
     viewAll: 'View all facilities',
     menuText: 'Classical Ayurvedic therapies and programmes, planned after a consultation.',

@@ -4,16 +4,18 @@ import ContactBlock from '../../../components/ContactBlock.astro';
 import FacilityCards from '../../../components/FacilityCards.astro';
 import Icon from '../../../components/Icon.astro';
 import { facilities, services } from '../../../data/facilities';
-import { langStaticPaths, t, type Lang } from '../../../i18n/ui';
+import { langStaticPaths, localePath, t, type Lang } from '../../../i18n/ui';
+import { breadcrumbSchema } from '../../../lib/schema';
 
 export const getStaticPaths = langStaticPaths;
 
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
+const abs = (p: string) => new URL(localePath(lang, p), Astro.site).href;
 const serviceIcons = ['doctor', 'bottle', 'child'] as const;
 ---
 
-<Base lang={lang} title={s.facilities.metaTitle} description={s.facilities.metaDescription} path="/facilities/" heroImage="/images/hero-shirodhara.jpg">
+<Base lang={lang} title={s.facilities.metaTitle} description={s.facilities.metaDescription} path="/facilities/" heroImage="/images/hero-shirodhara.jpg" jsonLd={[breadcrumbSchema([{ name: s.nav.home, url: abs('/') }, { name: s.facilities.title, url: abs('/facilities/') }])]}>
   <section class="page-head page-head-dark bg-photo" style="--bg-image: url(/images/hero-shirodhara.jpg)">
     <div class="container narrow">
       <p class="eyebrow">{s.home.facilitiesTitle}</p>
@@ -37,6 +39,7 @@ const serviceIcons = ['doctor', 'bottle', 'child'] as const;
             <span class="icon-badge"><Icon name={serviceIcons[i]} /></span>
             <h3>{svc.title}</h3>
             <p>{svc.text}</p>
+            {svc.href && <p><a class="text-link" href={localePath(lang, svc.href)}>{svc.linkText}</a></p>}
           </li>
         ))}
       </ul>

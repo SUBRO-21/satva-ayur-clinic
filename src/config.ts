@@ -33,7 +33,8 @@ export const clinic = {
     postalCode: '560078',
     country: 'IN',
   },
-  geo: { lat: 12.9063, lng: 77.5857 }, // TODO: exact clinic coordinates from Google Maps
+  // TODO: exact clinic coordinates from Google Maps (5+ decimals), e.g. { lat: 12.34567, lng: 77.12345 }. Left out of Google's data until then.
+  geo: undefined as { lat: number; lng: number } | undefined,
   // Used for structured data. Human-readable hours live in src/i18n/ui.ts.
   openingHours: [
     // Consultation
