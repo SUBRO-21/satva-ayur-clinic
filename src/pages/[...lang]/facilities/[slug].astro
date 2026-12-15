@@ -5,7 +5,7 @@ import FacilityCards from '../../../components/FacilityCards.astro';
 import Icon from '../../../components/Icon.astro';
 import { facilities, type Facility } from '../../../data/facilities';
 import { langParam, langs, localePath, t, type Lang } from '../../../i18n/ui';
-import { breadcrumbSchema } from '../../../lib/schema';
+import { breadcrumbSchema, serviceSchema } from '../../../lib/schema';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -25,14 +25,16 @@ const others = facilities.filter((f) => f.slug !== facility.slug);
 
 <Base
   lang={lang}
-  title={s.facilities.pageTitle.replace('{title}', facility.title)}
-  description={`${facility.subtitle}. ${facility.intro}`}
+  title={s.facilities.pageTitle.replace('{title}', facility.seoTitle)}
+  description={facility.metaDescription}
   path={path}
   heroImage={facility.image}
   ogImage={facility.image}
-  ogImageAlt={facility.title}
+  ogImageAlt={`${facility.title}: ${facility.subtitle}`}
   jsonLd={[
+    serviceSchema(Astro.site!, facility),
     breadcrumbSchema([
+      { name: s.nav.home, url: abs('/') },
       { name: s.nav.facilities, url: abs('/facilities/') },
       { name: facility.title, url: abs(path) },
     ]),
@@ -41,8 +43,7 @@ const others = facilities.filter((f) => f.slug !== facility.slug);
   <section class="page-head page-head-dark bg-photo" style={`--bg-image: url(${facility.image})`}>
     <div class="container narrow">
       <p class="breadcrumb"><a href={localePath(lang, '/facilities/')}>{s.facilities.all}</a></p>
-      <p class="eyebrow">{facility.subtitle}</p>
-      <h1>{facility.title}</h1>
+      <h1><span class="eyebrow h1-kicker">{facility.subtitle}</span> {facility.title}</h1>
       <p class="lead">{facility.intro}</p>
     </div>
   </section>
@@ -81,6 +82,14 @@ const others = facilities.filter((f) => f.slug !== facility.slug);
       )}
     </div>
   </section>
+
+  {facility.readMore && (
+    <section class="section">
+      <div class="container narrow">
+        <p>{s.facilities.readMore} <a class="text-link" href={localePath(lang, facility.readMore.href)}>{facility.readMore.title}</a></p>
+      </div>
+    </section>
+  )}
 
   <ContactBlock lang={lang} title={s.facilities.ask} />
 

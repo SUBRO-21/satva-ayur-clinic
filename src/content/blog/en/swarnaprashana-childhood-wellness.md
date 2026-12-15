@@ -81,9 +81,9 @@ Every child has different nutritional needs, developmental requirements, and hea
 
 > Parents should never administer gold-based preparations or honey to infants without appropriate medical guidance. **Honey must not be given to children below 12 months because of the risk of infant botulism.**
 
-## Swarnaprashana at Satva Ayur Health Center
+## Swarnaprashana at Satva Ayur Health Centre
 
-At Satva Ayur Health Center, we value the traditional wisdom of Ayurveda alongside responsible pediatric care. Our approach emphasizes:
+At Satva Ayur Health Centre, we value the traditional wisdom of Ayurveda alongside responsible pediatric care. Our approach emphasizes:
 
 - Individualized consultation and pediatric health assessment.
 - Clear guidance on traditional Ayurvedic child-care practices.
@@ -113,8 +113,10 @@ These are traditional claims described in classical texts. Strong clinical evide
 
 ## Give Your Child a Healthy Start
 
-A healthy childhood is built through balanced nutrition, love, proper medical care, good daily habits, and a supportive environment. Explore the traditional wisdom of Ayurveda with responsible medical guidance at Satva Ayur Health Center, JP Nagar 2nd Phase, Bengaluru.
+A healthy childhood is built through balanced nutrition, love, proper medical care, good daily habits, and a supportive environment. Explore the traditional wisdom of Ayurveda with responsible medical guidance at Satva Ayur Health Centre, JP Nagar 2nd Phase, Bengaluru.
 
 Email: [satvaayur@gmail.com](mailto:satvaayur@gmail.com)
 
 *Satva – Nurturing Health, Naturally.*
+
+*The photographs in this article are AI-generated illustrations.*

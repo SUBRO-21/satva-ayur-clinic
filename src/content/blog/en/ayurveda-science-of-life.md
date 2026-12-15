@@ -37,8 +37,8 @@ Ayurveda emphasises understanding the individual as a whole rather than focusing
 - **Personalised dietary recommendations** tailored to individual dosha balance.
 - **Daily routines** (*Dinacharya*) and healthy lifestyle practices.
 - **Yoga and meditation** for mind-body synergy.
-- **Panchakarma therapies** under professional supervision.
-- **External therapies** such as Abhyanga (therapeutic massage) and Shirodhara.
+- **[Panchakarma therapies](/facilities/panchakarma/)** under professional supervision.
+- **External therapies** such as [Abhyanga](/facilities/abhyangam-swedana/) (therapeutic massage) and [Shirodhara](/facilities/shiropakrama/).
 
 ## Ayurveda for Healthy Skin and Hair
 
@@ -46,7 +46,7 @@ Ayurveda emphasises understanding the individual as a whole rather than focusing
 
 Healthy skin is an important part of overall well-being. Ayurveda traditionally considers skin health in relation to individual constitution, diet, lifestyle, and internal balance.
 
-Ayurvedic skin-care approaches may include personalised dietary guidance, appropriate herbal preparations, and external therapies. At **Satva Ayur Health Center**, we emphasise individual assessment and personalised care for people experiencing skin concerns such as [eczema](/blog/eczema-ayurvedic-approach/), psoriasis, and other dermatological conditions. Appropriate treatment is selected according to individual needs.
+Ayurvedic skin-care approaches may include personalised dietary guidance, appropriate herbal preparations, and external therapies. At **Satva Ayur Health Centre**, we emphasise individual assessment and personalised care for people experiencing skin concerns such as [eczema](/blog/eczema-ayurvedic-approach/), psoriasis, and other dermatological conditions. Appropriate treatment is selected according to individual needs.
 
 ## The Importance of Mental Well-being
 
@@ -72,14 +72,14 @@ Depending on an individual's health condition and suitability, therapies may inc
 
 *Note: These procedures require proper assessment and supervision by a qualified Ayurvedic physician.*
 
-## Experience Holistic Wellness at Satva Ayur Health Center
+## Experience Holistic Wellness at Satva Ayur Health Centre
 
-At Satva Ayur Health Center, we believe that healthcare should focus on the individual, not just the condition. Our approach combines traditional Ayurvedic principles with personalised consultations, appropriate therapies, dietary guidance, and lifestyle recommendations. Our aim is to support healthier living through responsible, individualised Ayurvedic care.
+At Satva Ayur Health Centre, we believe that healthcare should focus on the individual, not just the condition. Our approach combines traditional Ayurvedic principles with personalised consultations, appropriate therapies, dietary guidance, and lifestyle recommendations. Our aim is to support healthier living through responsible, individualised Ayurvedic care.
 
 ### Begin Your Journey Towards Better Health
 
 Rediscover the wisdom of Ayurveda and take a step towards a healthier, more balanced lifestyle.
 
-Visit Satva Ayur Health Center, JP Nagar 2nd Phase, Bengaluru, or email [satvaayur@gmail.com](mailto:satvaayur@gmail.com).
+Visit Satva Ayur Health Centre, JP Nagar 2nd Phase, Bengaluru, or email [satvaayur@gmail.com](mailto:satvaayur@gmail.com).
 
 *Satva – Nurturing Health, Naturally.*

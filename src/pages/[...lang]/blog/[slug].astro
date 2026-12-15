@@ -35,12 +35,15 @@ const otherLangs = translations.filter((l) => l !== lang);
   path={path}
   available={translations}
   type="article"
+  published={pubDate}
+  modified={updatedDate}
   heroImage={cover}
   ogImage={cover}
   ogImageAlt={coverAlt}
   jsonLd={[
     articleSchema({ site: Astro.site!, url, title, description, author, pubDate, updatedDate, image: cover, lang: languages[lang].htmlLang }),
     breadcrumbSchema([
+      { name: s.nav.home, url: new URL(localePath(lang, '/'), Astro.site).href },
       { name: s.blog.title, url: new URL(localePath(lang, '/blog/'), Astro.site).href },
       { name: title, url },
     ]),

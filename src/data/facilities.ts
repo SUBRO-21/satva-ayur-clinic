@@ -20,6 +20,12 @@ export interface Facility {
   /** Logo shown on the card, marking our signature therapies. */
   badge?: string;
   title: string;
+  /** Plain-English name people search for; used in the page title. */
+  seoTitle: string;
+  /** Google result summary, up to about 155 characters. */
+  metaDescription: string;
+  /** A related article. */
+  readMore?: { title: string; href: string };
   /** Sanskrit or English sub-name shown under the title. */
   subtitle: string;
   tagline: string;
@@ -31,6 +37,9 @@ export interface Facility {
 export const facilities: Facility[] = [
   {
     slug: 'abhyangam-swedana',
+    seoTitle: 'Abhyanga Massage & Steam Therapy',
+    metaDescription: 'Abhyanga oil massage, Pizhichil, Udwarthana, Njavara Kizhi and herbal steam (Swedana) at Satva Ayur, JP Nagar, Bangalore, planned after a doctor consultation.',
+    readMore: { title: 'Ayurveda: The Science of Life and Natural Healing', href: '/blog/ayurveda-science-of-life/' },
     image: '/images/abhyangam-swedana.jpg',
     title: 'Abhyangam & Swedana',
     subtitle: 'Ayurvedic massage and herbal steam',
@@ -65,6 +74,9 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'shiropakrama',
+    seoTitle: 'Shirodhara & Head Therapies',
+    metaDescription: 'Shirodhara with medicated oil, milk or buttermilk, Shiro Basti, head massage and hair-care therapies at Satva Ayur Health Centre, JP Nagar, Bangalore.',
+    readMore: { title: 'Ayurveda: The Science of Life and Natural Healing', href: '/blog/ayurveda-science-of-life/' },
     image: '/images/shirodhara.jpg',
     title: 'Shiropakrama',
     subtitle: 'Head and scalp therapies',
@@ -83,6 +95,8 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'indriya-paricharya',
+    seoTitle: 'Ayurvedic Eye & Ear Care',
+    metaDescription: 'Akshi Tarpana, Akshi Seka and Karna Poorana: traditional Ayurvedic eye and ear therapies at Satva Ayur, JP Nagar, Bangalore, after a doctor consultation.',
     image: '/images/nasya.jpg',
     title: 'Indriya Paricharya',
     subtitle: 'Care of the sense organs',
@@ -96,6 +110,8 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'sandhi-paricharya',
+    seoTitle: 'Kati, Janu & Greeva Basti',
+    metaDescription: 'Warm-oil therapies for the lower back (Kati Basti), knees (Janu Basti) and neck (Greeva Basti) at Satva Ayur Health Centre, JP Nagar, Bangalore.',
     image: '/images/kati-basti.jpg',
     title: 'Sandhi Paricharya',
     subtitle: 'Joint and spinal care',
@@ -109,6 +125,8 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'alankara',
+    seoTitle: 'Ayurvedic Facial & Beauty Care',
+    metaDescription: 'Ayurvedic facials (Mukha Lepa), Lotus Feet foot care and Navaneetha herbal cream massage at Satva Ayur Health Centre in JP Nagar, Bangalore.',
     image: '/images/alankara.jpg',
     title: 'Alankara',
     subtitle: 'Ayurvedic beauty care',
@@ -122,6 +140,9 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'panchakarma',
+    seoTitle: 'Panchakarma Treatment',
+    metaDescription: 'Panchakarma in JP Nagar, Bangalore: Vamana, Virechana, Basti, Nasya and Raktamokshana, planned after a doctor consultation at Satva Ayur.',
+    readMore: { title: 'Ayurveda: The Science of Life and Natural Healing', href: '/blog/ayurveda-science-of-life/' },
     image: '/images/panchakarma.png',
     title: 'Panchakarma',
     subtitle: 'Bio-purification therapies',
@@ -138,6 +159,8 @@ export const facilities: Facility[] = [
   },
   {
     slug: 'ayur-satva-signature',
+    seoTitle: 'Ayurvedic Therapy Packages',
+    metaDescription: 'Signature Ayurvedic programmes combining Abhyanga, Swedana, Shirodhara and Ayur facial in one 2 to 3 hour session at Satva Ayur, JP Nagar, Bangalore.',
     image: '/images/shirobasti.jpg',
     badge: '/images/logo.jpg',
     title: 'Ayur-Satva',
@@ -156,8 +179,8 @@ export const facilities: Facility[] = [
 ];
 
 /** Other services at the centre, shown alongside the facilities. */
-export const services = [
+export const services: { title: string; text: string; href?: string; linkText?: string }[] = [
   { title: 'Doctor consultation', text: 'Consultation with our qualified Ayurvedic doctors before any therapy or programme.' },
   { title: 'Medicine counter', text: 'Ayurvedic medicines at the centre — we are an authorised Vaidyaratnam medicine dealer.' },
-  { title: 'Swarna Prashana', text: 'The traditional Swarna Prashana for children.' },
+  { title: 'Swarna Prashana', text: 'The traditional Swarna Prashana for children.', href: '/blog/swarnaprashana-childhood-wellness/', linkText: 'Read about Swarna Prashana' },
 ];

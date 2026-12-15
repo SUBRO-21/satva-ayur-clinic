@@ -4,15 +4,17 @@ import ContactBlock from '../../../components/ContactBlock.astro';
 import PostCard from '../../../components/PostCard.astro';
 import { langStaticPaths, localePath, t, type Lang } from '../../../i18n/ui';
 import { getPosts } from '../../../lib/blog';
+import { breadcrumbSchema } from '../../../lib/schema';
 
 export const getStaticPaths = langStaticPaths;
 
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
+const abs = (p: string) => new URL(localePath(lang, p), Astro.site).href;
 const [latest, ...rest] = await getPosts(lang);
 ---
 
-<Base lang={lang} title={s.blog.metaTitle} description={s.blog.metaDescription} path="/blog/" heroImage="/images/shirodhara-garden.jpg">
+<Base lang={lang} title={s.blog.metaTitle} description={s.blog.metaDescription} path="/blog/" heroImage="/images/shirodhara-garden.jpg" jsonLd={[breadcrumbSchema([{ name: s.nav.home, url: abs('/') }, { name: s.blog.title, url: abs('/blog/') }])]}>
   <section class="page-head page-head-dark bg-photo" style="--bg-image: url(/images/shirodhara-garden.jpg)">
     <div class="container narrow">
       <p class="eyebrow">{s.blog.eyebrow}</p>
